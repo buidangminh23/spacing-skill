@@ -1794,3 +1794,11 @@ recipient boundaries.
 - After • y in px (`top = 28 + tier × 76`), SVG `viewBox="0 0 100 H"` with `preserveAspectRatio="none"` so x stays % and y maps 1:1; trunk and switch labels moved beside the mark (`left:100%; margin-left:8px`), only leaf labels stay below; two-node switch tier at 27 % / 73 % instead of 10 % / 90 %; bottom pad 60 px. Measured at 1672 × 941: 0 label-label overlaps, labels ≥ 17 px inside the left edge and 24 px inside the right, page scrollWidth − clientWidth = 0, leaf boxes 0 px past the container.
 - Taught • in a tiered diagram, put the label on the axis the connectors do not use: trunk nodes connect vertically, so their labels go sideways; leaves have nothing below, so their labels go under. Use a px pitch for the tier axis so text height is guaranteed, and keep % only on the axis that must stretch.
 - Verdict • refinement-candidate: §5.E/§8 cover overflow, but no section names the "label on the free axis" rule for node-link diagrams; logged, not distilled yet.
+
+### 2026-12-02 · Section intro text aligned to the chart card width (COS30045 scrollytelling page)
+
+- Space Read • editorial data story · balanced · STEP 8 · DENSITY 4 · RIGOR 7 · intro paragraph under each question shares both edges with the chart card below it.
+- Before • `.section-head { max-width: 820px }` and `.section-lead, .section-text { max-width: 75ch }` inside a 1056 px content column; at 1280 × 900 the lead ended at ~x 760 while the white chart card ran to x 1161, so the text block looked unfinished next to the full-width card.
+- After • removed both caps so the text spans the same column as the card. Measured at 1280 × 900 on 5/5 sections: text left/right = 105/1161, card left/right = 105/1161 (0 px delta both edges). Line length grew to ~120 characters at 18 px, accepted because the owner asked for the shared right edge.
+- Taught • when a text block sits directly above a full-width container in the same column, a readability cap creates a ragged right edge against that container; decide explicitly between measure (cap) and edge alignment (no cap) instead of inheriting both.
+- Verdict • covered: §4 shared-edge alignment; owner preference overrode the line-length guideline.
