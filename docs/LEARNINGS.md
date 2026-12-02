@@ -1803,3 +1803,11 @@ recipient boundaries.
 - Taught • when a text block sits directly above a full-width container in the same column, a readability cap creates a ragged right edge against that container; decide explicitly between measure (cap) and edge alignment (no cap) instead of inheriting both.
 - Verdict • covered: §4 shared-edge alignment; owner preference overrode the line-length guideline.
 - Follow-up • the same cap existed on `.chart-note` (90ch, ended at x 956 vs card 1161). Removed; full-page audit at 320/375/768/1024/1280/1680: every block outside a card shares both column edges (0 mismatches), page horizontal overflow 0, 0 clipped buttons.
+
+## 2026-12-02 · Empty master-detail pane replaced by an always-on overview (Receipt Tools jobs page)
+
+- Space Read • dashboard (list + detail) · balanced · STEP 8 · DENSITY 6 · RIGOR 8 · the right pane is never blank; tab row → stat tiles → list/detail each separated by one 24 px section gap.
+- Before • the detail card was `hidden` until a job was picked, so at 1600 px wide only a 380 px list card showed and ~1150 px stayed empty; an empty `#jobs-msg` div sat in the flex stack and doubled the gap under the tab row to 49 px; inside the detail the "Ảnh hiện trường" heading touched the photo grid (0 px) because the wrapper was not a flex stack, and on wide screens the form ran as one 1180 px column.
+- After • a stat row (5 tiles, 16 px gap) and a staff-workload overview card fill the right pane when nothing is open; `#jobs-msg:empty { display: none }`; detail wrapper is a column flex with 12 px gap and, at ≥ 1400 px, a two-column grid (form | photos + chat, 16/24 px gaps). Measured at 1600 px: tabs→stats 25 px, stats→cards 25 px, staff-card gap 16 px, heading→photos 12 px, tablet nav buttons one row (no wrap) at 1280 px with badges.
+- Taught • an empty element in a gap-owned stack still claims a gap; hide it with `:empty` rather than adjusting margins. A master-detail page should give the detail slot a useful default (overview/empty state) so the layout never collapses to the master alone.
+- Verdict • covered: §3.A single-owner gap and §6 proximity ladder; no skill change.
