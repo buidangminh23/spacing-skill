@@ -1802,3 +1802,4 @@ recipient boundaries.
 - After • removed both caps so the text spans the same column as the card. Measured at 1280 × 900 on 5/5 sections: text left/right = 105/1161, card left/right = 105/1161 (0 px delta both edges). Line length grew to ~120 characters at 18 px, accepted because the owner asked for the shared right edge.
 - Taught • when a text block sits directly above a full-width container in the same column, a readability cap creates a ragged right edge against that container; decide explicitly between measure (cap) and edge alignment (no cap) instead of inheriting both.
 - Verdict • covered: §4 shared-edge alignment; owner preference overrode the line-length guideline.
+- Follow-up • the same cap existed on `.chart-note` (90ch, ended at x 956 vs card 1161). Removed; full-page audit at 320/375/768/1024/1280/1680: every block outside a card shares both column edges (0 mismatches), page horizontal overflow 0, 0 clipped buttons.
