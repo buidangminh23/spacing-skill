@@ -1811,3 +1811,11 @@ recipient boundaries.
 - After • a stat row (5 tiles, 16 px gap) and a staff-workload overview card fill the right pane when nothing is open; `#jobs-msg:empty { display: none }`; detail wrapper is a column flex with 12 px gap and, at ≥ 1400 px, a two-column grid (form | photos + chat, 16/24 px gaps). Measured at 1600 px: tabs→stats 25 px, stats→cards 25 px, staff-card gap 16 px, heading→photos 12 px, tablet nav buttons one row (no wrap) at 1280 px with badges.
 - Taught • an empty element in a gap-owned stack still claims a gap; hide it with `:empty` rather than adjusting margins. A master-detail page should give the detail slot a useful default (overview/empty state) so the layout never collapses to the master alone.
 - Verdict • covered: §3.A single-owner gap and §6 proximity ladder; no skill change.
+
+## 2026-12-02 · Status stepper labels wrapped in a narrow form column (Receipt Tools jobs page)
+
+- Space Read • form inside a two-column detail card · balanced · STEP 8 · DENSITY 6 · RIGOR 8 · four step chips share one row and every label stays on one line.
+- Before • `.job-steps { grid-template-columns: repeat(4, minmax(0, 1fr)) }` in a ~405 px column gave each chip ~97 px; with a 22 px number circle, 8 px gap and 12 px side padding the labels "Mới giao", "Đã nhận", "Đang làm" wrapped to two lines and the row height doubled.
+- After • flex row with `flex: 1 1 auto; white-space: nowrap; padding: 8px; gap: 6px` and an 18 px circle: content widths 52–60 px fit, row stays 38 px tall; the chat composer in the same column also dropped its long placeholder ("Nhắn cho thợ… (Enter để gửi)" → "Nhắn cho thợ…") because two buttons squeezed the textarea to ~150 px and the placeholder wrapped.
+- Taught • equal-width grid tracks are wrong for labels of unequal length in a tight column; let flex size tracks to content and grow the remainder, and shorten secondary text before shrinking controls.
+- Verdict • covered: §8 long values / reflow; no skill change.
