@@ -1847,3 +1847,5 @@ recipient boundaries.
 ### 2026-12-03 · Inline video inside printed artwork
 
 The supplied artwork reserved an opening roughly 3.6 times wider than its height. Resizing a 16:9 clip to those bounds would distort it or leave wide side gutters. Keep the top and bottom artwork at their original proportions, preserve the frame corners, and extend the side ornaments to the height of a 16:9 player. At a 390 px viewport the player measured 367.9 × 207.0 px and the access button measured 220 × 48 px. Checks at 320, 390 and 768 px found no horizontal overflow. The hosted clip played inline. This applies the existing responsive media and touch-target guidance.
+
+On tall captive browsers the same page stopped at 692 px in an 844 px viewport. A full-height flex column with proportional artwork, reflowable bilingual text on tall phones, and natural scrolling on short screens eliminated the 152 px gap below the button. Avoid focusing the player on a pointer tap. Keyboard focus uses preventScroll. WebKit and Chromium preserved the top and bottom at 390 × 844 px while video played and authentication was pending.
