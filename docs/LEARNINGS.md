@@ -1843,3 +1843,7 @@ recipient boundaries.
 - After • price column 112 px (same as the amount column, which already holds a larger number) in both normal and rent slips, `font-variant-numeric: tabular-nums` on the right-aligned qty/price inputs. Measured: text box 87 px (fits 10 digits or "123.456.789" at 86 px), table 826 px, no horizontal scroll.
 - Taught • size a numeric input column from the widest value it must show, measured in its real font (canvas `measureText`), minus every padding/border layer; `scrollWidth` on an input does not reveal text overflow. A unit-price column should never be narrower than the amount column beside it.
 - Verdict • covered: §9.D long values in fixed slots; no skill change.
+
+### 2026-12-03 · Inline video inside printed artwork
+
+The supplied artwork reserved an opening roughly 3.6 times wider than its height. Resizing a 16:9 clip to those bounds would distort it or leave wide side gutters. Keep the top and bottom artwork at their original proportions, preserve the frame corners, and extend the side ornaments to the height of a 16:9 player. At a 390 px viewport the player measured 367.9 × 207.0 px and the access button measured 220 × 48 px. Checks at 320, 390 and 768 px found no horizontal overflow. The hosted clip played inline. This applies the existing responsive media and touch-target guidance.
