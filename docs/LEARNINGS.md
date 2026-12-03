@@ -1835,3 +1835,11 @@ recipient boundaries.
 - After • `.item-combo button { flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 12px }`, `overflow-wrap: anywhere` on name and meta, `overflow-x: hidden`, one hairline between options (no extra gap, so no double-encoding), and `placeCombo` shifts the box left when its right edge passes viewport − 16. Measured: 1440 px wide → 520 px box, scrollWidth 518 = clientWidth 518; 390 px phone → box 16…374, scrollWidth = clientWidth.
 - Taught • when an option's primary text can be very long, stack primary and meta instead of side-by-side space-between; a `flex: none` meta beside an unbreakable string is the horizontal-scroll trigger. Long slash-joined spec strings need `overflow-wrap: anywhere`.
 - Verdict • covered: §4.C (who yields in a flex row) and §9.D long values; no skill change.
+
+## 2026-12-03 · Unit price clipped in a fixed-width table input (Receipt Tools slip lines)
+
+- Space Read • sales slip table · packed · STEP 4 · DENSITY 8 · RIGOR 9 · the price column must hold the longest realistic price without clipping.
+- Before • `.rp-price { width: 96px }` left a 71 px text box inside the input (cell padding 4 + border 1 + input padding 4 each side); "23055000" in Segoe UI 500 16 px measures 72 px, so it overflowed by 1 px. An overflowing `<input>` always shows its start and clips the end, even with `text-align: right`, so the owner saw "23055" plus a cut glyph.
+- After • price column 112 px (same as the amount column, which already holds a larger number) in both normal and rent slips, `font-variant-numeric: tabular-nums` on the right-aligned qty/price inputs. Measured: text box 87 px (fits 10 digits or "123.456.789" at 86 px), table 826 px, no horizontal scroll.
+- Taught • size a numeric input column from the widest value it must show, measured in its real font (canvas `measureText`), minus every padding/border layer; `scrollWidth` on an input does not reveal text overflow. A unit-price column should never be narrower than the amount column beside it.
+- Verdict • covered: §9.D long values in fixed slots; no skill change.
