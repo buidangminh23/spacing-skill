@@ -1865,3 +1865,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • date field + summary wrapped in one `.loc-route` group (8 px inside, 24 px from the list), card-heads stacked title/hint with 4 px, customer section 24 px above and below its hairline with 12 px between its parts, tools stacked (checkbox, then legend at 12 px with 12 px column gap). Measured: gaps 16 / 24 / 24, legend one row (x 25, 102, 216), panel content unchanged in width.
 - Taught • when a sidebar's children all share the container gap, group the controls that act together (a picker and the line describing its result) into one wrapper with an intra-item gap and give that wrapper an inter-group margin; a two-line card-head needs its own small row-gap, not the container's.
 - Verdict • covered: §6.B proximity ladder and §6.C label/result unit; no skill change.
+
+## 2026-12-04 · Yes/No spec rows with conditional detail fields (Receipt Tools T&L report)
+
+- Space Read • tablet form section · balanced · STEP 8 · DENSITY 5 · RIGOR 7 · each spec row is one unit (name + Có/Không), its detail fields belong to it, rows separate from each other.
+- Before • new section; the existing report form uses dashed-underline fields with 8 px block margins.
+- After • row = flex `space-between` with the name `flex:1 1 auto; min-width:0` and the radio pair `flex:none` (2 × 44 px pill labels, 8 px apart); detail fields indented 16 px with 4 px margins; rows 8 px apart plus a dashed hairline and 8 px bottom padding; under 560 px the head wraps with an 8 px gap. Measured: no horizontal scroll at 1152 and 600 px (scrollWidth = width), pills stay whole, MAC/IP fields full width inside the indent.
+- Taught • for a choice row whose detail appears only on "yes", keep the detail tighter to its row (4 px) than rows are to each other (8 px + hairline), and indent it so it reads as belonging to the row above, not as a new row.
+- Verdict • covered: §6.B/§6.C proximity and §4.C flex yield; no skill change.
