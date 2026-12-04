@@ -1881,3 +1881,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • window margin 16, card inset 8, title 8 above / 4 below, grid gap 16 (measured 418 → 434 between cards), canvas padding 16; columns recomputed from `(width − gap) // (card + gap)` on every resize and on the Nhỏ/Vừa/To size switch (180/260/360 px); large preview opens in its own window, fitted by both axes with 16 px inset.
 - Taught • when the thumbnail size is user-selectable, derive the column count from the card width each time instead of a fixed count, and keep the gap tokens constant across sizes so only the content scales.
 - Verdict • covered: §3 gap ownership and §6.B proximity; no skill change.
+
+## 2026-12-04 · Signature block on a generated Word payment request (python-docx)
+
+- Space Read • printed form, signer column · balanced · STEP 8 · DENSITY 4 · RIGOR 8 · title, "(Ký, ghi rõ…)" and signer name must share one vertical axis.
+- Before • the three lines were right-aligned, so each line's centre depended on its length; the short name sat ~40 pt right of the title's centre (owner flagged it from a screenshot).
+- After • every signer paragraph gets `left_indent` = half the text width and `alignment = CENTER`, so they centre inside the right half; three blank lines kept as signing space. Measured on the Word-exported PDF: centres 425.2 / 425.3 / 425.2 pt, page count still 1.
+- Taught • in documents, a multi-line signer block is centred on a shared column, never right-aligned line by line; indent + centre does it without a table and survives any name length.
+- Verdict • covered: §14 documents (shared column for signature blocks); no skill change.
