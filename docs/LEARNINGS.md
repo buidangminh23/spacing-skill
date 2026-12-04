@@ -1873,3 +1873,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • row = flex `space-between` with the name `flex:1 1 auto; min-width:0` and the radio pair `flex:none` (2 × 44 px pill labels, 8 px apart); detail fields indented 16 px with 4 px margins; rows 8 px apart plus a dashed hairline and 8 px bottom padding; under 560 px the head wraps with an 8 px gap. Measured: no horizontal scroll at 1152 and 600 px (scrollWidth = width), pills stay whole, MAC/IP fields full width inside the indent.
 - Taught • for a choice row whose detail appears only on "yes", keep the detail tighter to its row (4 px) than rows are to each other (8 px + hairline), and indent it so it reads as belonging to the row above, not as a new row.
 - Verdict • covered: §6.B/§6.C proximity and §4.C flex yield; no skill change.
+
+## 2026-12-04 · PDF page grid with resizable previews (Tkinter page fixer)
+
+- Space Read • desktop tool, page-card grid · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · thumbnail ↔ title ↔ actions read as one card, cards separate from each other.
+- Before • new tool; first draft gave every card a fixed 176 px thumbnail and no outer canvas padding, so the first column touched the canvas edge.
+- After • window margin 16, card inset 8, title 8 above / 4 below, grid gap 16 (measured 418 → 434 between cards), canvas padding 16; columns recomputed from `(width − gap) // (card + gap)` on every resize and on the Nhỏ/Vừa/To size switch (180/260/360 px); large preview opens in its own window, fitted by both axes with 16 px inset.
+- Taught • when the thumbnail size is user-selectable, derive the column count from the card width each time instead of a fixed count, and keep the gap tokens constant across sizes so only the content scales.
+- Verdict • covered: §3 gap ownership and §6.B proximity; no skill change.
