@@ -1889,3 +1889,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • every signer paragraph gets `left_indent` = half the text width and `alignment = CENTER`, so they centre inside the right half; three blank lines kept as signing space. Measured on the Word-exported PDF: centres 425.2 / 425.3 / 425.2 pt, page count still 1.
 - Taught • in documents, a multi-line signer block is centred on a shared column, never right-aligned line by line; indent + centre does it without a table and survives any name length.
 - Verdict • covered: §14 documents (shared column for signature blocks); no skill change.
+
+## 2026-12-04 · Camera wall: three live tiles in one row beside a fixed side panel
+
+- Space Read • dashboard camera wall · balanced · STEP 8 · DENSITY 6 · RIGOR 8 · equal 16:9 tiles sharing one row, tile gap 16 below the 24 layout gutter.
+- Before • `auto-fit minmax(min(100%, 480px), 1fr)` plus `grid-column: 1 / -1` on the main camera: one full-width tile, the other two half-width underneath; then a single-column variant that forced scrolling to reach the third camera.
+- After • `repeat(auto-fit, minmax(min(100%, 320px), 1fr))`, no spanning, `align-items: start`. Measured at 1920 px: tiles 480 px wide (24→504, 520→1000, 1017→1497), header 56 px with all buttons on one line, no horizontal overflow; side panel 360 px unchanged.
+- Taught • for a "show them side by side" request, drop the span rule and let `auto-fit` fill the row; the minimum (320) only decides when tiles wrap, so pick it from the narrowest header that still keeps its buttons on one line.
+- Verdict • covered: §4 grid alignment and §8 responsive reflow; no skill change.
