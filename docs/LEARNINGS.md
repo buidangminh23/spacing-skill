@@ -1897,3 +1897,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `repeat(auto-fit, minmax(min(100%, 320px), 1fr))`, no spanning, `align-items: start`. Measured at 1920 px: tiles 480 px wide (24→504, 520→1000, 1017→1497), header 56 px with all buttons on one line, no horizontal overflow; side panel 360 px unchanged.
 - Taught • for a "show them side by side" request, drop the span rule and let `auto-fit` fill the row; the minimum (320) only decides when tiles wrap, so pick it from the narrowest header that still keeps its buttons on one line.
 - Verdict • covered: §4 grid alignment and §8 responsive reflow; no skill change.
+
+## 2026-12-05 · Five tabs in a 360 px side panel and a rule fieldset (Camera AI viewer)
+
+- Space Read • side panel tabs + zone rule form · balanced · STEP 4 (inherited `--space-*`) · DENSITY 6 · RIGOR 8 · checkbox ↔ its detail 8, rule ↔ rule 16, block ↔ block 24.
+- Before • adding a fifth tab ("Đếm qua vạch") pushed the tab row past the 360 px panel: page scrollWidth 1680 → horizontal scroll, last tab clipped; with `flex-wrap` alone the fifth tab dropped to a lone 360 px second row.
+- After • shorter labels plus a count-gated compaction: `.tabs:has(.tab:not([hidden]) ~ … ×5) .tab { padding-inline: 4px; font-size: 14px }`. Measured: five tabs 66/60/63/82/89 px = 360, one row, every `scrollWidth ≤ clientWidth`; at 390 px viewport page scrollWidth = clientWidth (375). Rule details indent 24 under their checkbox and are hidden while unchecked (`.check:has(input:not(:checked)) + .rule-detail`).
+- Taught • when a tab set grows with feature flags, compact only when the visible count actually exceeds the slot (a `:has` sibling-count selector), so setups with fewer tabs keep the roomier padding; measure the summed tab widths against the panel instead of trusting wrap.
+- Verdict • covered: §4.C flex yield and §8 reflow; no skill change.
