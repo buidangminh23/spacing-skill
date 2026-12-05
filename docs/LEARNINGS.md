@@ -1905,3 +1905,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • shorter labels plus a count-gated compaction: `.tabs:has(.tab:not([hidden]) ~ … ×5) .tab { padding-inline: 4px; font-size: 14px }`. Measured: five tabs 66/60/63/82/89 px = 360, one row, every `scrollWidth ≤ clientWidth`; at 390 px viewport page scrollWidth = clientWidth (375). Rule details indent 24 under their checkbox and are hidden while unchecked (`.check:has(input:not(:checked)) + .rule-detail`).
 - Taught • when a tab set grows with feature flags, compact only when the visible count actually exceeds the slot (a `:has` sibling-count selector), so setups with fewer tabs keep the roomier padding; measure the summed tab widths against the panel instead of trusting wrap.
 - Verdict • covered: §4.C flex yield and §8 reflow; no skill change.
+
+## 2026-12-05 · Featured full-width camera tile in a camera wall (Camera AI viewer)
+
+- Space Read • dashboard camera wall · balanced · STEP 8 · DENSITY 5 · RIGOR 7 · site camera spans the column, the two others split the row below, tile gap 16 everywhere.
+- Before • `repeat(auto-fit, minmax(min(100%, 320px), 1fr))` put all three tiles in one row at 1068 px wide; the owner asked for the dumping-site camera to be the biggest. Spanning it inside the same `auto-fit` grid would leave the two remaining tiles at a third each, because the spanning tile keeps all three tracks occupied so none collapse.
+- After • only when a featured tile exists, `.cameras:has(> .cam.is-dumping)` switches to `repeat(2, minmax(0, 1fr))` with `container-type: inline-size`; the featured tile gets `grid-column: 1 / -1; order: -1`; `@container (max-width: 655px)` (2 × 320 + 16) sends every tile full-width. Measured: 1500 px viewport → featured 1068×657, others 526×352, gaps 16/16; 1920 → 1488×893 and 736×470; 390 → single column, scrollWidth = viewport.
+- Taught • a featured tile needs a fixed track count, not `auto-fit`: span-all keeps every auto-fit track alive, so siblings shrink to 1/n instead of sharing the row. Gate the fixed grid on `:has()` so walls without a featured tile keep the flexible layout, and take the container-query breakpoint from the old minimum (n × min + gaps) so wrapping happens where it did before.
+- Verdict • refinement-free: covered by §4 grid alignment and §8 reflow; no skill change.
