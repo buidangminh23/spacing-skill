@@ -1929,3 +1929,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • reuse the page's existing `.inline-row` inside the `.field`: label on top, then input `flex: 1 1 auto; min-width: 0` + button `flex: none` in one row, form capped at 720 px to match the hint paragraph. Measured: input and button both y=2056, h=42; label→input 8, input→button 8; input 586 px at 1440 viewport, 182 px at 390 with no horizontal overflow; full path kept in `title`.
 - Taught • a control and its action belong to one row under the label, not two grid cells: putting the button in a sibling cell aligns it to the label+input box, never to the input.
 - Verdict • covered: §4.C alignment and §6.C label/control unit; no skill change.
+
+## 2026-12-06 · Alert settings form in a side panel (Camera AI, Cảnh báo tab)
+
+- Space Read • side-panel settings form · balanced · STEP 8 (inherited `--space-*`) · DENSITY 5 · RIGOR 8 · label ↔ input 4, item ↔ item inside a channel block 8, block ↔ block 24.
+- Before • the form stacked its master switch, the Telegram block, the webhook block, the public URL field and the rules block with one `gap: 16px`, while each block's own stack used 8 px. Block titles ("Telegram", "Luật cảnh báo") sat 16 px below the previous block and 8 px above their own content: a 2:1 ratio on paper, but the 16 px also matched the field gap inside each rule card, so the groups read as one list.
+- After • the form container owns `gap: 24px` (single owner), channel stacks keep 8 px, labels keep 4 px; the "Thêm luật" button gets 12 px below the rule list. Measured in Chromium at a 360 px panel: form children 24/24/24/24/24 apart, stack 8, label 4; `scrollWidth ≤ clientWidth` on every input+button row and every rule footer.
+- Taught • when a nested card already uses the mid rung (12–16) for its fields, the parent form must jump to the next rung (24) or its groups merge with the card's internals; check the ladder against the deepest nested container, not only the parent's own children.
+- Verdict • covered: §6.B proximity ladder (tiers ≥ 1.5×); no skill change.
