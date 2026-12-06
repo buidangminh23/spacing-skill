@@ -1921,3 +1921,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `.gs-box input[type=search]` (0,2,1) with `border: 0; border-radius: 0; min-height: 0; width: auto; padding: 8px 0; background: transparent`, plus `:hover`/`:focus` resets because the global `input:hover`/`input:focus` add a border colour and focus ring. Measured in Chrome: inner border 1 px → 0, background #fff → transparent, padding-left 12 → 0, frame stays 44 px with the focus ring on the wrapper only.
 - Taught • a component reset that only ties the global rule's specificity loses whenever the global sheet comes later; check source order before trusting a reset, and add one attribute or class to win, never `!important`.
 - Verdict • covered: §12 cascade and stylesheet order; no skill change.
+
+## 2026-12-06 · Path input with a save button beside it (Receipt Tools, Konect24 folder card)
+
+- Space Read • settings row in a card · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · label ↔ input 8, input ↔ button 8, button bottom-aligned with the input.
+- Before • `.grid` (auto-fit, minmax 220px) holding a `.field` (label + input) and a separate `.actions` cell: the button centred on the whole label+input stack, so it sat about 15 px above the input, and the input stayed at one grid track (≈530 px), cutting long UNC paths.
+- After • reuse the page's existing `.inline-row` inside the `.field`: label on top, then input `flex: 1 1 auto; min-width: 0` + button `flex: none` in one row, form capped at 720 px to match the hint paragraph. Measured: input and button both y=2056, h=42; label→input 8, input→button 8; input 586 px at 1440 viewport, 182 px at 390 with no horizontal overflow; full path kept in `title`.
+- Taught • a control and its action belong to one row under the label, not two grid cells: putting the button in a sibling cell aligns it to the label+input box, never to the input.
+- Verdict • covered: §4.C alignment and §6.C label/control unit; no skill change.
