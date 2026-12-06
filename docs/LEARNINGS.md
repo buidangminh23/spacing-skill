@@ -1937,3 +1937,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • the form container owns `gap: 24px` (single owner), channel stacks keep 8 px, labels keep 4 px; the "Thêm luật" button gets 12 px below the rule list. Measured in Chromium at a 360 px panel: form children 24/24/24/24/24 apart, stack 8, label 4; `scrollWidth ≤ clientWidth` on every input+button row and every rule footer.
 - Taught • when a nested card already uses the mid rung (12–16) for its fields, the parent form must jump to the next rung (24) or its groups merge with the card's internals; check the ladder against the deepest nested container, not only the parent's own children.
 - Verdict • covered: §6.B proximity ladder (tiers ≥ 1.5×); no skill change.
+
+## 2026-12-06 — Receipt Tools web: machine-spec card (printer survey form)
+
+- Space Read • form · balanced · STEP 8 (inherited `--space-*`) · DENSITY 5 · RIGOR 8 · one field per row, every secondary button one style and never wrapping.
+- Before • the card was a 2-column grid at ~760 px, so text inputs shrank to ~80 px beside long labels ("Converter (bộ chuyển đổi):") and their "Không áp dụng" buttons wrapped to 2–3 lines. Three button classes added later in the shared JS module (`.mf-na`, `.mf-scan`, `.mf-na-all`) had CSS only in the tablet stylesheet, so the web page drew browser-default buttons beside the styled "Bỏ máy này".
+- After • single column, card gap 12, label/input/button centered on one line, the four secondary buttons share one rule (32 px tall, `white-space: nowrap`, `flex: none`). Measured in Chromium at 794 px: inputs 373–473 px, every button 32 px tall, `scrollWidth ≤ clientWidth` on all.
+- Taught • when one JS component is rendered under two stylesheets, list every class the component emits and grep each stylesheet for it; a class styled in only one place is an unstyled control in the other.
+- Verdict • covered: §4.C (buttons `flex:none`, text yields) and §8 (reflow over squeezing); no skill change.
