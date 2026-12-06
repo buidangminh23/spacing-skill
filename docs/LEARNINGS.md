@@ -1913,3 +1913,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • only when a featured tile exists, `.cameras:has(> .cam.is-dumping)` switches to `repeat(2, minmax(0, 1fr))` with `container-type: inline-size`; the featured tile gets `grid-column: 1 / -1; order: -1`; `@container (max-width: 655px)` (2 × 320 + 16) sends every tile full-width. Measured: 1500 px viewport → featured 1068×657, others 526×352, gaps 16/16; 1920 → 1488×893 and 736×470; 390 → single column, scrollWidth = viewport.
 - Taught • a featured tile needs a fixed track count, not `auto-fit`: span-all keeps every auto-fit track alive, so siblings shrink to 1/n instead of sharing the row. Gate the fixed grid on `:has()` so walls without a featured tile keep the flexible layout, and take the container-query breakpoint from the old minimum (n × min + gaps) so wrapping happens where it did before.
 - Verdict • refinement-free: covered by §4 grid alignment and §8 reflow; no skill change.
+
+## 2026-12-06 · Search box rendered as a field inside a field (Receipt Tools web)
+
+- Space Read • global search bar · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · one 44 px frame, icon ↔ text 8, the input itself borderless.
+- Before • the wrapper `.gs-box` drew the frame, and `.gs-box input { border: 0; padding: 8px 0; background: transparent }` was meant to reset the inner input. The page's global `input[type=search] { border: 1px; padding: 8px 12px; background: #fff; border-radius }` has the same specificity (0,1,1) and sits in an inline `<style>` loaded after `owner.css`, so it won: a 1px-bordered, white, 12 px-padded input sat inside the frame.
+- After • `.gs-box input[type=search]` (0,2,1) with `border: 0; border-radius: 0; min-height: 0; width: auto; padding: 8px 0; background: transparent`, plus `:hover`/`:focus` resets because the global `input:hover`/`input:focus` add a border colour and focus ring. Measured in Chrome: inner border 1 px → 0, background #fff → transparent, padding-left 12 → 0, frame stays 44 px with the focus ring on the wrapper only.
+- Taught • a component reset that only ties the global rule's specificity loses whenever the global sheet comes later; check source order before trusting a reset, and add one attribute or class to win, never `!important`.
+- Verdict • covered: §12 cascade and stylesheet order; no skill change.
