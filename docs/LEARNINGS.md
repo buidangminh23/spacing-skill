@@ -1945,3 +1945,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • single column, card gap 12, label/input/button centered on one line, the four secondary buttons share one rule (32 px tall, `white-space: nowrap`, `flex: none`). Measured in Chromium at 794 px: inputs 373–473 px, every button 32 px tall, `scrollWidth ≤ clientWidth` on all.
 - Taught • when one JS component is rendered under two stylesheets, list every class the component emits and grep each stylesheet for it; a class styled in only one place is an unstyled control in the other.
 - Verdict • covered: §4.C (buttons `flex:none`, text yields) and §8 (reflow over squeezing); no skill change.
+
+## 2026-12-07 · Receipt Tools · action button beside a labelled field
+
+- Space Read • form · balanced · STEP 8 (inherited `--space-*`) · DENSITY 5 · RIGOR 8 · the button sits on the input's row, not the label's.
+- Before • the button lived in `.field.actions`; `.actions` (declared after `.field`) set `align-items:center` on a column flex box, so the button was centered horizontally in its grid track and started at the top of the cell, level with the label.
+- After • `.field-action { justify-content:flex-end; align-items:flex-start }` (no `.actions`). Chromium at 1540 px: input bottom 1333, button bottom 1333, button left = track start (16 px gutter from the input).
+- Taught • a shared utility class mixed onto a column flex container changes the cross axis: `align-items:center` that means "vertically centered" in a row means "horizontally centered" in a column.
+- Verdict • covered: §4.C (shared baseline/bottom alignment in a mixed row); no skill change.
