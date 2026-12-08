@@ -1968,3 +1968,10 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • fixed columns were already at their worst-content width, so only the wrapping name column could give: `min-width` 200 → 120 while keeping `width:100%`. Chromium: 1280 table 916 = wrapper, name 127 px; 1366 unchanged at 213 px because the name still takes all spare width; no control clipped at either width.
 - Taught • once the flexible column wraps instead of clipping, its `min-width` is only a floor for the narrowest supported width, not its normal size; set it low and let `width:100%` give it the spare space on wider screens.
 - Verdict • covered: §8 reflow (yield the tail-tolerant column); no skill change.
+
+## 2026-12-08 · Receipt Tools · same line table below 1280 px
+
+- Space Read • data-table → stacked line blocks · packed · STEP 4 · DENSITY 7 · RIGOR 9 · at 1024 the wrapper is 660 px while the nine fixed columns alone need 789 px, so shrinking is over; reflow.
+- After • below 1280 px the table is `display:block`, each `tr` a 4-column grid (code + name spanning 3 / unit, qty, price, amount / VAT, warehouse, stock, delete), two columns below 960 px; `thead` is visually hidden and each `td` shows its label from `data-label`; row gap 12, column gap 8, block padding 16, hairline between blocks. Chromium at 1024, 820 and 390: table width = wrapper, page overflow 0, no clipped control, every control ≥ 24×24 (the checkbox was 22×18 and is now 24×24).
+- Taught • (1) pick the grid breakpoint from the wrapper, not the viewport: with a sidebar, an 820 px viewport leaves a 456 px wrapper, so four columns were ~100 px and clipped a 112 px code; (2) a per-cell hover background (`tr:hover td`) turns into patchy tiles once cells become grid items; clear it in the stacked mode.
+- Verdict • covered: §8 reflow instead of shrinking and §9 target size; no skill change.
