@@ -1953,3 +1953,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `.field-action { justify-content:flex-end; align-items:flex-start }` (no `.actions`). Chromium at 1540 px: input bottom 1333, button bottom 1333, button left = track start (16 px gutter from the input).
 - Taught • a shared utility class mixed onto a column flex container changes the cross axis: `align-items:center` that means "vertically centered" in a row means "horizontally centered" in a column.
 - Verdict • covered: §4.C (shared baseline/bottom alignment in a mixed row); no skill change.
+
+## 2026-12-08 · Receipt Tools · purchase-invoice line table at 1366 px
+
+- Space Read • data-table (invoice lines, 10 columns of inputs/selects) · packed · STEP 4 · DENSITY 7 · RIGOR 9 · all columns fit the 1002 px editor at 1366, the item name is the one flexible column.
+- Before • every column had a generous `min-width` and controls kept the global 12 px inline padding: table 1071 px in a 1002 px wrapper, so "Vào kho" and the delete link were cut; the name input got ~150 px and long names scrolled inside it.
+- After • size each fixed column from its worst real content (code `MTX00001-07`, amount `999.999.999`, VAT "10%", unit "Chiếc", warehouse "Thành phẩm"); inline padding of table controls 12 → 8 (same as the slip table); warehouse labels sentence case instead of caps (−24 px); the "Vào kho" header may wrap (56 → 30 px column, checkbox still ≥ 24 px); name cell `width:100%` and a `textarea` with `field-sizing: content` so long names wrap and spare width goes to the name. Measured in Chromium at 1366: table 1002 = wrapper 1002, no control with `scrollWidth > clientWidth`, name column 153 → 213 px.
+- Taught • a `canvas.measureText` check on a `<select>` under-reports the space it needs, because the native arrow sits outside the padding; verify select fit on a rendered screenshot (or with `appearance:none` and a known arrow width), not with canvas math.
+- Verdict • refinement: worth one line in §8/§9 about measuring select fit visually; not distilled yet.
