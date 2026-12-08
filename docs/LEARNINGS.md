@@ -1961,3 +1961,10 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • size each fixed column from its worst real content (code `MTX00001-07`, amount `999.999.999`, VAT "10%", unit "Chiếc", warehouse "Thành phẩm"); inline padding of table controls 12 → 8 (same as the slip table); warehouse labels sentence case instead of caps (−24 px); the "Vào kho" header may wrap (56 → 30 px column, checkbox still ≥ 24 px); name cell `width:100%` and a `textarea` with `field-sizing: content` so long names wrap and spare width goes to the name. Measured in Chromium at 1366: table 1002 = wrapper 1002, no control with `scrollWidth > clientWidth`, name column 153 → 213 px.
 - Taught • a `canvas.measureText` check on a `<select>` under-reports the space it needs, because the native arrow sits outside the padding; verify select fit on a rendered screenshot (or with `appearance:none` and a known arrow width), not with canvas math.
 - Verdict • refinement: worth one line in §8/§9 about measuring select fit visually; not distilled yet.
+
+## 2026-12-08 · Receipt Tools · same line table at 1280 px
+
+- Space Read • data-table · packed · STEP 4 · DENSITY 7 · RIGOR 9 · 916 px wrapper, table 989 px (73 over).
+- After • fixed columns were already at their worst-content width, so only the wrapping name column could give: `min-width` 200 → 120 while keeping `width:100%`. Chromium: 1280 table 916 = wrapper, name 127 px; 1366 unchanged at 213 px because the name still takes all spare width; no control clipped at either width.
+- Taught • once the flexible column wraps instead of clipping, its `min-width` is only a floor for the narrowest supported width, not its normal size; set it low and let `width:100%` give it the spare space on wider screens.
+- Verdict • covered: §8 reflow (yield the tail-tolerant column); no skill change.
