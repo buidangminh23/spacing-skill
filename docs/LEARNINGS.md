@@ -1984,3 +1984,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After: app block x 1106..1585, tray block x 1595..2326, both y 4..51, gap 8 px (matches the reference machine), outer margins 1106 / 1113.
 - Method: measured block edges from a `PrintWindow` capture by scanning bright pixels on one row and two columns, not by eye and not from UIA rectangles (UIA reported correct positions while the tray was painted 1100 px away).
 - Verdict: `refinement` of §4 (sibling blocks on one bar must share top and bottom edges; verify painted edges, since accessibility rectangles can disagree with pixels).
+
+## 2026-12-10 · WacOS · iPhone Mirror waiting-screen footer (rounded phone window)
+
+- Space Read • phone-window placeholder · balanced · STEP 4 · DENSITY 5 · RIGOR 7 · footer must sit inside the rounded safe area: side inset ≥ corner radius, bottom inset clear of the curve.
+- Before • one no-wrap 8 pt line ("PC: 4 addresses · iPhone and PC must be on the same Wi-Fi") drawn in a box as wide as the 317 px phone, 51 px above the bottom; the string was wider than the phone, so both ends ran past the 43 px corners and got clipped.
+- After • two wrapped lines (addresses, then hint at lower opacity) in a box inset by max(r, 0.1w) = 43 px per side, bottom 26 px (0.6r) above the edge, 4 px intra-item gap; QFontMetrics computes each block height so the stack grows upward when the address list wraps. PrintWindow capture: both lines fully inside the curve.
+- Taught • on a rounded surface the safe text width is the surface width minus 2r near the bottom edge, not the surface width; a composed line built from data (address lists) gets measured at its worst case and split by meaning before it is allowed to clip.
+- Verdict • covered: §9.D (measure composed labels at their worst, split by meaning) and §8.E (reserve the band); no skill change.
