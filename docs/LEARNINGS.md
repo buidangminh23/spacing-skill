@@ -1975,3 +1975,12 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • below 1280 px the table is `display:block`, each `tr` a 4-column grid (code + name spanning 3 / unit, qty, price, amount / VAT, warehouse, stock, delete), two columns below 960 px; `thead` is visually hidden and each `td` shows its label from `data-label`; row gap 12, column gap 8, block padding 16, hairline between blocks. Chromium at 1024, 820 and 390: table width = wrapper, page overflow 0, no clipped control, every control ≥ 24×24 (the checkbox was 22×18 and is now 24×24).
 - Taught • (1) pick the grid breakpoint from the wrapper, not the viewport: with a sidebar, an 820 px viewport leaves a 456 px wrapper, so four columns were ~100 px and clipped a 112 px code; (2) a per-cell hover background (`tr:hover td`) turns into patchy tiles once cells become grid items; clear it in the stacked mode.
 - Verdict • covered: §8 reflow instead of shrinking and §9 target size; no skill change.
+
+## 2026-12-09 — Windows taskbar dock split into two blocks (Windhawk TaskbarXII, 3440 px)
+
+**Space Read:** `os-taskbar-dock · balanced · STEP 4 · DENSITY 6 · RIGOR 9 · two sibling blocks: equal height, 8 px gap, group centred`
+
+- Before: one merged bar; after the first split the tray block was 44 px tall (y 4..47) beside a 48 px app block (y 4..51) and the gap was 25 px, read by the owner as "still looks off".
+- After: app block x 1106..1585, tray block x 1595..2326, both y 4..51, gap 8 px (matches the reference machine), outer margins 1106 / 1113.
+- Method: measured block edges from a `PrintWindow` capture by scanning bright pixels on one row and two columns, not by eye and not from UIA rectangles (UIA reported correct positions while the tray was painted 1100 px away).
+- Verdict: `refinement` of §4 (sibling blocks on one bar must share top and bottom edges; verify painted edges, since accessibility rectangles can disagree with pixels).
