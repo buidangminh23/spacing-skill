@@ -1992,3 +1992,12 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • two wrapped lines (addresses, then hint at lower opacity) in a box inset by max(r, 0.1w) = 43 px per side, bottom 26 px (0.6r) above the edge, 4 px intra-item gap; QFontMetrics computes each block height so the stack grows upward when the address list wraps. PrintWindow capture: both lines fully inside the curve.
 - Taught • on a rounded surface the safe text width is the surface width minus 2r near the bottom edge, not the surface width; a composed line built from data (address lists) gets measured at its worst case and split by meaning before it is allowed to clip.
 - Verdict • covered: §9.D (measure composed labels at their worst, split by meaning) and §8.E (reserve the band); no skill change.
+
+## 2026-12-11 · Receipt Tools · internal stock issue line table (web, 1440 px)
+
+- Space Read • form + data-table · balanced · STEP 8 (inherited) · DENSITY 6 · RIGOR 8 · numeric headers right-aligned with their cells, row text centred on the 48 px quantity input.
+- Before • shared `.report-table` sets `td { vertical-align: top }` and has no `th.num` rule, so the "Tồn hiện tại" header text ended 99 px left of its right-aligned value (894 vs 993) and the name text sat 10 px above the input's centre.
+- After • table-scoped `.stock-issue-table th.num { text-align: right }` and `td { vertical-align: middle }`: header right edge = value right edge (993 = 993), text centre within 1 px of input centre; page scrollWidth 390 at 390 px.
+- Method • measured with Range.getBoundingClientRect on the cell's text (not the cell box) in Playwright, before and after.
+- Taught • a row that mixes an input with plain text needs middle alignment even when the shared table rule says top; scope the fix to the new table so existing tables keep their rhythm.
+- Verdict • covered: §4 numeric alignment and §11 #21 (inputs beside static text); no skill change.
