@@ -2006,6 +2006,6 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 
 - Space Read • desktop navigation sidebar · packed · STEP 4 · DENSITY 7 · RIGOR 9 · preserve the 32 DIP rows and align the icon ink to the existing label column.
 - Before • Golden Gate's download arrow had a 9×14 px ink box in a 32 px row. A 2× capture from the reference Finder measured 34×34 device pixels (17×17 pt).
-- After • the circular download symbol measured 18×17 px at 1× on WacOS, with the same row pitch and label origin. Legacy themes retained their existing icon sizes.
+- After • the first circular download symbol measured 18×17 px at 1×. Using the native mask on a 24 DIP canvas aligned to device pixels brought the 2× ink box to 34×34 px. Desktop measured 39×31 px and Documents 28×36 px on both machines. The software and GPU renderers agreed on all three bounds. A 1× window capture confirmed alignment with the labels.
 - Taught • check the painted glyph bounds at a normalized scale before changing row metrics. Align the icon in its own column when the row and label are already correctly spaced.
 - Verdict • covered: §7 optical alignment and §9 target size.
