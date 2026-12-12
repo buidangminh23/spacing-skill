@@ -2001,3 +2001,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - Method • measured with Range.getBoundingClientRect on the cell's text (not the cell box) in Playwright, before and after.
 - Taught • a row that mixes an input with plain text needs middle alignment even when the shared table rule says top; scope the fix to the new table so existing tables keep their rhythm.
 - Verdict • covered: §4 numeric alignment and §11 #21 (inputs beside static text); no skill change.
+
+## 2026-12-12 · WacOS · Finder sidebar icon alignment
+
+- Space Read • desktop navigation sidebar · packed · STEP 4 · DENSITY 7 · RIGOR 9 · preserve the 32 DIP rows and align the icon ink to the existing label column.
+- Before • Golden Gate's download arrow had a 9×14 px ink box in a 32 px row. A 2× capture from the reference Finder measured 34×34 device pixels (17×17 pt).
+- After • the circular download symbol measured 18×17 px at 1× on WacOS, with the same row pitch and label origin. Legacy themes retained their existing icon sizes.
+- Taught • check the painted glyph bounds at a normalized scale before changing row metrics. Align the icon in its own column when the row and label are already correctly spaced.
+- Verdict • covered: §7 optical alignment and §9 target size.
