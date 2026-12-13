@@ -2017,3 +2017,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `.notices-list > li { flex: none; }`. 8/8 items 119/119 px in landscape 1280×800 and portrait 800×1280; the list scrolls instead.
 - Taught • a scrolling flex column whose children have `overflow` other than `visible` must set `flex: none` (or `flex-shrink: 0`) on the children; `min-height: auto` no longer protects them. Test with more items than fit, not with one or two.
 - Verdict • gap: add to §4.C flex sizing.
+
+## 2026-12-13 · Receipt Tools web · cash-closing table heading with status pills
+
+- Space Read • control dashboard · balanced · STEP 8 (inherited) · DENSITY 6 · RIGOR 8 · heading and pills share one center line; inter-item 12 < inter-group 24.
+- Before • the heading and two status pills were placed in the shared `.ops-row`, which bottom-aligns form rows and gives direct `span` children `min-height: 40px`. Each pill stretched into a 40 px capsule while the 22 px heading sat at the bottom edge, so the heading's center was 14 px lower than the pills' centers.
+- After • a separate `.ops-head` row (`flex; align-items: center; gap: 8px`, pills `margin: 0`) measured H3 570/22 and both pills 570/20: same center line, pills at their natural height.
+- Taught • a row helper built for form controls (bottom alignment, control-height floor) must not be reused for heading + badge rows. Give status rows their own center-aligned container and measure the centers instead of the boxes.
+- Verdict • covered: §4.C row alignment.
