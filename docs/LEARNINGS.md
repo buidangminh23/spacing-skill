@@ -2033,3 +2033,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `align-self: flex-start` plus a top margin derived from the name line ((21 px line box − 12 px dot) / 2 ≈ 5 px). The measured center offset from dot to name was −0.2 px on all 5 items, including the single-line item.
 - Taught • when a small marker replaces a tall avatar in a wrapping item, re-anchor it to the first line; row centering only worked while the avatar was as tall as the text. Measure marker center vs first-line center across items of different line counts.
 - Verdict • covered: §4.C cross-axis alignment, §7 optical anchoring.
+
+## 2026-12-13 · Receipt Tools tablet · avatar added to a wrapping name chip
+
+- Space Read • tablet topbar chip · balanced · STEP 4 · DENSITY 5 · RIGOR 7 · avatar and name share one centered line; the pill keeps one height.
+- Before • a 26 px round avatar was prepended inside a `max-width: 16ch; overflow-wrap: anywhere` pill (`padding: 6px 12px; border-radius: 18px`). The avatar ate the width, the name wrapped to two lines, and the pill grew to a lopsided tall capsule.
+- After • `.has-avatar` variant: `inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; white-space: nowrap`, 32 px avatar `flex: none`, name in a `min-width: 0` ellipsis span, max-width widened to 24ch (30vw / 36vw at the 1120 / 560 breakpoints). Measured at 1280/1024/540: chip 42 px, avatar inset 5 px top/bottom/left, avatar/name/status-text center offset 0 px, name one line, no clipping.
+- Taught • adding a leading avatar to a width-capped pill changes its content demand: widen the cap by the avatar + gap, stop wrapping, and inset the avatar equally on all three sides it touches so it reads as concentric with the pill end.
+- Verdict • covered: §4.C row alignment, §6.C intra-item gap.
