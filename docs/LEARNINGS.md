@@ -2041,3 +2041,12 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • `.has-avatar` variant: `inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; white-space: nowrap`, 32 px avatar `flex: none`, name in a `min-width: 0` ellipsis span, max-width widened to 24ch (30vw / 36vw at the 1120 / 560 breakpoints). Measured at 1280/1024/540: chip 42 px, avatar inset 5 px top/bottom/left, avatar/name/status-text center offset 0 px, name one line, no clipping.
 - Taught • adding a leading avatar to a width-capped pill changes its content demand: widen the cap by the avatar + gap, stop wrapping, and inset the avatar equally on all three sides it touches so it reads as concentric with the pill end.
 - Verdict • covered: §4.C row alignment, §6.C intra-item gap.
+
+## 2026-12-14 · Receipt Tools tablet · numeric badge centered in Android WebView
+
+- **Space Read:** tablet top bar · balanced · STEP 4 · DENSITY 6 · RIGOR 8 · digit centered in a 22px pill
+- **Measured:** WebView 158 on Samsung SM-X236B, system font scale 1.15 (textZoom), font 14.95px. `display:inline-grid; place-items:center; line-height:1` left the digit 3 CSS px above center (4.5 device px). Chrome on the same tablet (no textZoom, different fallback font) was only 0.7px high, so desktop and browser checks could not reproduce it.
+- **Tried and rejected:** `text-box: trim-both cap alphabetic` has no effect on a grid container (not a block container); on a block it centered the box but this WebView clipped the glyph bottom at the trimmed edge. Explicit `font-family` changed nothing (Samsung font override). A canvas-painted `background-image` did not render.
+- **Fix:** `padding: 0.2em 6px 0` with `box-sizing: border-box; height: 22px` on the grid badge. Measured in the release build: bell badge 0.5 device px, nav badge 0.0.
+- **Method:** debug build with `webContentsDebuggingEnabled`, CDP over `adb forward`, live style variants, and per-variant screenshots measured by ink bounding box inside the pill. Check font metrics and textZoom on the real device before trusting any centering rule.
+- **Verdict:** refinement (§7 optical alignment: glyph ink can sit far from the line box on mobile system fonts; verify ink on device).
