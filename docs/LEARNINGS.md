@@ -2009,3 +2009,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • the first circular download symbol measured 18×17 px at 1×. Using the native mask on a 24 DIP canvas aligned to device pixels brought the 2× ink box to 34×34 px. Desktop measured 39×31 px and Documents 28×36 px on both machines. The software and GPU renderers agreed on all three bounds. A 1× window capture confirmed alignment with the labels.
 - Taught • check the painted glyph bounds at a normalized scale before changing row metrics. Align the icon in its own column when the row and label are already correctly spaced.
 - Verdict • covered: §7 optical alignment and §9 target size.
+
+## 2026-12-13 · Receipt Tools tablet · notification panel items squeezed together
+
+- Space Read • notification list · balanced · STEP 4 (inherited) · DENSITY 5 · RIGOR 7 · each item keeps its content height; intra-item 4 < inter-item 8.
+- Before • the list is a `flex-direction: column` `<ul>` inside a panel with `max-height` and `overflow-y: auto`. Each `<li>` has `overflow: hidden` (swipe-to-delete), so its automatic minimum height is 0 and flex-shrink compressed every item. At 1280×800 with 8 items: 70 px rendered vs 119 px needed; the body line was clipped and touched the next card.
+- After • `.notices-list > li { flex: none; }`. 8/8 items 119/119 px in landscape 1280×800 and portrait 800×1280; the list scrolls instead.
+- Taught • a scrolling flex column whose children have `overflow` other than `visible` must set `flex: none` (or `flex-shrink: 0`) on the children; `min-height: auto` no longer protects them. Test with more items than fit, not with one or two.
+- Verdict • gap: add to §4.C flex sizing.
