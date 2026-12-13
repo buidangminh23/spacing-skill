@@ -2025,3 +2025,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • a separate `.ops-head` row (`flex; align-items: center; gap: 8px`, pills `margin: 0`) measured H3 570/22 and both pills 570/20: same center line, pills at their natural height.
 - Taught • a row helper built for form controls (bottom alignment, control-height floor) must not be reused for heading + badge rows. Give status rows their own center-aligned container and measure the centers instead of the boxes.
 - Verdict • covered: §4.C row alignment.
+
+## 2026-12-13 · Receipt Tools web · status dot beside a multi-line list item
+
+- Space Read • tablet list · balanced · STEP 8 (inherited) · DENSITY 6 · RIGOR 7 · the dot belongs to the name line, not to the whole item.
+- Before • a 32 px "T1" avatar was replaced by a 12 px status dot in an `align-items: center` row. Items wrap to 2–3 lines (name, note, battery/version), so the dot centered on the whole block and sat beside the note line, not the name.
+- After • `align-self: flex-start` plus a top margin derived from the name line ((21 px line box − 12 px dot) / 2 ≈ 5 px). The measured center offset from dot to name was −0.2 px on all 5 items, including the single-line item.
+- Taught • when a small marker replaces a tall avatar in a wrapping item, re-anchor it to the first line; row centering only worked while the avatar was as tall as the text. Measure marker center vs first-line center across items of different line counts.
+- Verdict • covered: §4.C cross-axis alignment, §7 optical anchoring.
