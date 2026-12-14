@@ -2074,3 +2074,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • under `@supports (field-sizing: content)`, the three inputs use `field-sizing: content; width: auto; min-width: 3ch; padding-inline: 4px`. Fixed widths stay as the fallback. Ink: date 599.5 vs 601.5 px. The remaining 2 px is the italic left bearing of "Ngày".
 - Taught • a centered row that ends in a fixed-width input centers its boxes, not its ink. Size inline inputs to their content, or give the leading and trailing ends equal empty space, then measure ink rather than `getBoundingClientRect`.
 - Verdict · refinement (§7 optical alignment, §4 shared axis).
+
+## 2026-12-14 · Receipt Tools web · signer name and signature off the column axis
+
+- Space Read · signature block · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · name, signature and title share one axis.
+- Before • in a centered `<input list>` the text sat 11 px left of the input center in Chrome even while idle, because Chrome keeps room for the datalist arrow (`::-webkit-calendar-picker-indicator`). Headless Chromium without `channel="chrome"` might not reproduce it. Tablet signature PNGs have uneven blank margins, so the ink sat about 9 px right of a box that was itself centered.
+- After • hide the indicator on those centered inputs. Typing still opens the suggestions. Measured ink offset: 0 px idle, hover and focus. On image load, a canvas scan finds the ink bbox (alpha > 40 and not near-white) and applies `translate` by the half-difference. If the image is not laid out yet, the rendered width comes from the `max-width`/`max-height` contain size. A synthetic right-heavy signature moved by −38.7 px and its ink landed on the column center (0 px).
+- Taught • centered text in a native input with built-in affordances (datalist arrow, clear button, spinner) is centered in the remaining space, not in the box. Verify ink in real Chrome. Center user-drawn images by their ink, not by their canvas.
+- Verdict · refinement (§7 optical alignment).
