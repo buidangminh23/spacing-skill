@@ -2066,3 +2066,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • at ≥ 901 px the quiet state is `position: absolute; top: 8px; right: 32px` inside `main { position: relative }`. Measured at 1680 and 1000 px: status 8–28 px, title 32 px, no overlap. With the side viewer open, `right` adds the viewer width so the line stays visible. Below 901 px the main inset is only 12–16 px, so the absolute line overlapped the title (status 116–136, title 124); the in-flow layout stays there.
 - Taught • a low-priority status line may float inside the container's top inset only when that inset is taller than the line plus its offset; measure the narrowest breakpoint where the inset shrinks before taking it out of flow.
 - Verdict · refinement (§6.D macro whitespace, §8 responsive).
+
+## 2026-12-14 · Receipt Tools web · inline date inputs drifted off the signature axis
+
+- Space Read · signature block · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · "Ngày [14] tháng [12] năm [2026]" must share the column axis with the role title and the signer name.
+- Before • the row box was centered (box center = column center = 1168.5 px), but the 60 px year input held a 4-digit value, leaving about 12 px of empty field at the trailing edge. Ink measured from a screenshot: date 595.5 px vs title and name 601.5 px, 6 px to the left.
+- After • under `@supports (field-sizing: content)`, the three inputs use `field-sizing: content; width: auto; min-width: 3ch; padding-inline: 4px`. Fixed widths stay as the fallback. Ink: date 599.5 vs 601.5 px. The remaining 2 px is the italic left bearing of "Ngày".
+- Taught • a centered row that ends in a fixed-width input centers its boxes, not its ink. Size inline inputs to their content, or give the leading and trailing ends equal empty space, then measure ink rather than `getBoundingClientRect`.
+- Verdict · refinement (§7 optical alignment, §4 shared axis).
