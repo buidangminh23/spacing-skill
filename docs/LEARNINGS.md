@@ -2058,3 +2058,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - Applied the existing print and pagination guidance. The warning layout uses a 196 mm minimum content height before scaling. The table grows into the remaining space with a 4.75 mm minimum row height. Signature images and type sizes stay unchanged. The sheet measured 208.0 mm on A5 and 294.14 mm on A4 including padding.
 - Verified 24 one-page PDFs across two layouts, two renderers, two paper sizes and three field combinations. Eight additional 45-row PDFs flowed to two pages each with totals once and signatures together on the last page. A nonrepeating totals group prevented a trailing blank page.
 - Verdict · covered (§12 print and §14.G pagination).
+
+## 2026-12-14 · Receipt Tools web · quiet status line pushed every page down
+
+- Space Read · app form page · balanced · STEP 8 · DENSITY 5 · RIGOR 8 · the page title should start at the main inset (32 px), not below a status line.
+- Before • a one-line "Đã đồng bộ · time" status sat in flow above every page (20 px line + 8 px margin), so the title started at about 60 px and the owner asked to move the whole page up.
+- After • at ≥ 901 px the quiet state is `position: absolute; top: 8px; right: 32px` inside `main { position: relative }`. Measured at 1680 and 1000 px: status 8–28 px, title 32 px, no overlap. With the side viewer open, `right` adds the viewer width so the line stays visible. Below 901 px the main inset is only 12–16 px, so the absolute line overlapped the title (status 116–136, title 124); the in-flow layout stays there.
+- Taught • a low-priority status line may float inside the container's top inset only when that inset is taller than the line plus its offset; measure the narrowest breakpoint where the inset shrinks before taking it out of flow.
+- Verdict · refinement (§6.D macro whitespace, §8 responsive).
