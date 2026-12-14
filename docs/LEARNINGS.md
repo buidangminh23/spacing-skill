@@ -2050,3 +2050,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - **Fix:** `padding: 0.2em 6px 0` with `box-sizing: border-box; height: 22px` on the grid badge. Measured in the release build: bell badge 0.5 device px, nav badge 0.0.
 - **Method:** debug build with `webContentsDebuggingEnabled`, CDP over `adb forward`, live style variants, and per-variant screenshots measured by ink bounding box inside the pill. Check font metrics and textZoom on the real device before trusting any centering rule.
 - **Verdict:** refinement (§7 optical alignment: glyph ink can sit far from the line box on mobile system fonts; verify ink on device).
+
+## 2026-12-14 · Flexible invoice rows with a signature block
+
+- Space Read · A4/A5 print form · packed · STEP 0.5 mm · DENSITY 8 · RIGOR 9 · reserve space for the warning and all signature columns.
+- Measured in Chrome with print CSS. An extra warning pushed the standard sheet to 214.8 mm on A5 and 303.7 mm on A4. The signatures moved to page two.
+- Applied the existing print and pagination guidance. The warning layout uses a 196 mm minimum content height before scaling. The table grows into the remaining space with a 4.75 mm minimum row height. Signature images and type sizes stay unchanged. The sheet measured 208.0 mm on A5 and 294.14 mm on A4 including padding.
+- Verified 24 one-page PDFs across two layouts, two renderers, two paper sizes and three field combinations. Eight additional 45-row PDFs flowed to two pages each with totals once and signatures together on the last page. A nonrepeating totals group prevented a trailing blank page.
+- Verdict · covered (§12 print and §14.G pagination).
