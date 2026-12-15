@@ -20,6 +20,14 @@ The owner has standing opt-in to capture every new, verified spacing or alignmen
 method from their projects in this repository. See §15 for the maintainer and
 recipient boundaries.
 
+### 2026-12-15 — Generated Word tables — one layout function for alignment, number fit and page breaks
+
+- Space Read: business forms with 6–7 column tables on A4 · balanced · STEP 4 · DENSITY 6 · RIGOR 9 · headers and cells share one axis per column, totals sit beside their amount.
+- Did: five generated tables mixed left-aligned headers over centred cells, put total labels in the 1.2 cm number column, and kept cell spacing from a pasted web table. One function now sets a fixed grid equal to the 16 cm text width, centres headers, keeps names left and money right, and merges the total label across the columns before the amount. Money columns grow from the longest value (0.215 cm per digit at 12 pt plus 0.45 cm padding) and take the width from the name column, which never drops below 2.8 cm. Before: 2.056.006.800 broke onto a second line in a 2.4 cm column. After: 86 real sets opened in Word showed 0 wrapped amounts, 0 headers alone at a page end and 0 signature blocks split across pages.
+- Taught: a fixed column width tuned on sample amounts fails on the first large contract, so derive it from the widest value. Keep-with-next on every row of a short table, and on the header, the last item and the totals of a long one, prevents stranded headers without forcing a long table onto one page. Blank signing lines need zero paragraph spacing, otherwise four of them push the names to a new page.
+- Verdict: refinement(§14).
+- Action: logged here as measurement evidence; not yet folded into the skill.
+
 ### 2026-11-14 — Pinned feature scene under a 72 px sticky header — fit the stage to the pinned pane
 
 - Space Read: pinned scroll scene (image + caption) under a sticky header · airy · STEP 8 · DENSITY 2 · RIGOR 5 · stage = 100svh − header − 2 × inset, caption block reserved before the image gets any height.
