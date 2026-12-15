@@ -2090,3 +2090,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • hide the indicator on those centered inputs. Typing still opens the suggestions. Measured ink offset: 0 px idle, hover and focus. On image load, a canvas scan finds the ink bbox (alpha > 40 and not near-white) and applies `translate` by the half-difference. If the image is not laid out yet, the rendered width comes from the `max-width`/`max-height` contain size. A synthetic right-heavy signature moved by −38.7 px and its ink landed on the column center (0 px).
 - Taught • centered text in a native input with built-in affordances (datalist arrow, clear button, spinner) is centered in the remaining space, not in the box. Verify ink in real Chrome. Center user-drawn images by their ink, not by their canvas.
 - Verdict · refinement (§7 optical alignment).
+
+## 2026-12-15 · Receipt Tools tablet · native view overlay ignored CSS vertical centering
+
+- Space Read · tablet form + table · balanced · STEP 8 · DENSITY 6 · RIGOR 8 · cell text and signer names must share the row's middle line on the real device, not in the browser.
+- Before • the app mirrors DOM text into Android `TextView`s laid over the WebView. A plain text view gets `Gravity.TOP` in its element's box, so `vertical-align: middle` (Thành tiền cell, 85 px row) and `line-height: 40px` (signer name) were dropped: the amount sat about 20 px above the price beside it, and the Bên B name 13 px above the Bên A input. A single-line `EditText` kept its scroll at the caret after blur, so a long item name showed its tail (":ho 5 máy…").
+- After • pass the text's `Range.getBoundingClientRect()` as the native box for the amount cell; give the signer name real `padding: 8px 0; line-height: 24px` so the text box itself sits centered; `setSelection(0)` on blur for single-line fields. Measured on SM-X236B at 1.5 dpr: amount vs price 2 px, signer names 1 px, long names start at the first character.
+- Taught • when a hybrid app re-renders text natively, centering must live in geometry the bridge copies (the text's own rect, padding), not in properties it drops (`vertical-align`, `line-height` on single lines). Verify on the device, because the browser preview is correct.
+- Verdict · refinement (§4 shared axis, §8 verification on the real surface).
