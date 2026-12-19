@@ -20,6 +20,14 @@ The owner has standing opt-in to capture every new, verified spacing or alignmen
 method from their projects in this repository. See §15 for the maintainer and
 recipient boundaries.
 
+### 2026-12-19 — Receipt Tools web — a new sidebar label fit when idle and touched the edge when selected
+
+- Space Read: sidebar-nav · balanced · STEP 8 (inherited) · DENSITY 5 · RIGOR 8 · the longest label in its widest state keeps the same trailing space as the leading padding.
+- Did: adding the entry "Bộ chứng từ Đông Anh" to a 248 px rail left the label whole at regular weight, but the selected state switches it to weight 600. Measured with a text `Range` in Chromium at 1366 px: button 215 px, padding 12 px each side, ink to the button's right edge 1.2 px (next longest label 22.8 px). `scrollWidth` equalled `clientWidth`, so an overflow check alone reported nothing. The rail token went 248 → 264 px, one 16 px step; ink to edge is now 17.2 px, every label stays on one line, and the page still has no horizontal scroll at 1366, 900 and 390 px.
+- Taught: a label can pass the overflow check and still sit flush against its container. Measure the ink of every label with the state that makes it widest (selected, bold, with a badge) applied, and require the trailing space to be at least the container's padding. Widen the track by a scale step before shortening a name the owner chose.
+- Verdict: refinement(§9.D worst-case label width, §4.C).
+- Action: logged here as measurement evidence; not yet folded into the skill.
+
 ### 2026-12-15 — Generated Word tables — one layout function for alignment, number fit and page breaks
 
 - Space Read: business forms with 6–7 column tables on A4 · balanced · STEP 4 · DENSITY 6 · RIGOR 9 · headers and cells share one axis per column, totals sit beside their amount.
