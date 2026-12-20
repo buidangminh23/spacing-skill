@@ -2122,3 +2122,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • The description gained 212 px and fit in two lines. The row measured 57 px and both controls were centered within 1 px. The 128 px code stayed pinned. Chromium checks at 320–1600 px covered horizontal scrolling, saved widths, keyboard focus and the return to desktop size. The price field and amount text shared the horizontal centers of their headers across 14 viewport widths. The text range sat 0.5 px above the row center.
 - Taught • Reserve room for the pinned cell in the scroll area and in the width available to the focused editor. Check the editable text separately from its cell. Removing redundant horizontal padding recovered the 6 px that long codes needed under increased letter spacing.
 - Verdict · covered (§4 shared axes, §8.I resize round trips, §9 text spacing and focus).
+
+## 2026-12-20 · Tablet tables · Sticky columns in a native scroll view
+
+- Space Read · compact data entry · STEP 4 · DENSITY 8 · RIGOR 9 · preserve the same column centers through a portrait-to-landscape round trip.
+- Before • A single-line name overran its visible field by 297 px at 800 px. A side panel left only 578 px for a 752 px table at 1024 px.
+- After • At 800 px the same name fit on four lines, then three at 1280 px. At 1024 px the panel stacked above the form, leaving 910 px for the table. The 128 px code remained visible through a full horizontal scroll at 390 px.
+- Taught • When mapping a sticky web cell into native views, subtract its sticky displacement before exporting the child rectangles. Translate the cell background, heading and field together using the native scroll offset. Run the pre-draw pass before capturing centered Android text. A measurement-only capture can falsely show an empty field.
+- Verdict · covered (§4 shared axes, §8.I resize round trips, §9 focus and clipping).
