@@ -2114,3 +2114,11 @@ On tall captive browsers the same page stopped at 692 px in an 844 px viewport. 
 - After • table `min-width: 720px` with tighter columns under 820 px (H-scroll 734<800 gone); override rewritten as `.pay-tile .pay-icon` after the base rule (offset 0 px); chat log subtracts the strip height under 820 px (composer ends 68 px above the viewport bottom); `minmax(0, 1fr)` + `min-width: 0` (page overflow 0 at 320–1600 px); customer rows stack under 820 px. Verified on SM-X236B in both rotations.
 - Taught • a media-query override placed before its base rule is dead code with no warning; check the computed value at the breakpoint, not the presence of the rule. A viewport-height formula tuned for a two-column layout must subtract whatever stacks above the box once the columns collapse. Existing layout tests may pin minimum field widths (here 48 px quantity, 72 px warranty), so run them before trusting tightened column widths.
 - Verdict · covered (§9.D scroll-region overflow, §8.I) + refinement (§12 cascade order of responsive overrides).
+
+## 2026-12-20 · Editable sales table · pinned codes and wrapped item names
+
+- Space Read · compact data entry · STEP 4 · DENSITY 8 · RIGOR 9 · keep the description wider than every other column while the code stays visible.
+- Before • At 1440 px the description had 179 px and wrapped to four lines. The code and quantity sat 30 px above the middle of the 93 px row.
+- After • The description gained 212 px and fit in two lines. The row measured 57 px and both controls were centered within 1 px. The 128 px code stayed pinned. Chromium checks at 320–1600 px covered horizontal scrolling, saved widths, keyboard focus and the return to desktop size.
+- Taught • Reserve room for the pinned cell in the scroll area and in the width available to the focused editor. Check the editable text separately from its cell. Removing redundant horizontal padding recovered the 6 px that long codes needed under increased letter spacing.
+- Verdict · covered (§4 shared axes, §8.I resize round trips, §9 text spacing and focus).
