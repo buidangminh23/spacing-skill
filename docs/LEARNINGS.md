@@ -20,6 +20,14 @@ The owner has standing opt-in to capture every new, verified spacing or alignmen
 method from their projects in this repository. See §15 for the maintainer and
 recipient boundaries.
 
+### 2026-12-22 — Receipt Tools web — a widened document left its action row on the old measure
+
+- Space Read: document form · balanced · STEP 8 (inherited) · DENSITY 5 · RIGOR 8 · the action row shares both edges with the document it acts on.
+- Did: the sales form had grown from 860 to 1200 px, but the rule capping its action row, messages and totals at 860 px stayed. At 1600 px the document and the panels above and below started at x=332 while the buttons started at x=502, 170 px in; at 1200 px both caps exceeded the container, so nothing looked wrong. The row now follows the document (332 to 1532). The primary action comes first, and the destructive reset sits alone at the trailing edge. At 390 px the first two buttons share the row (168 px each, 44 px high) and reset takes its own; no label clips at 320 px.
+- Taught: a max-width repeated on siblings is a hidden pair. When one container is widened, search for every sibling carrying the old number, and measure the leading edges at a viewport wider than the largest cap.
+- Verdict: refinement(§4.B, §4.C).
+- Action: logged here as measurement evidence; not yet folded into the skill.
+
 ### 2026-12-19 — Receipt Tools web — a new sidebar label fit when idle and touched the edge when selected
 
 - Space Read: sidebar-nav · balanced · STEP 8 (inherited) · DENSITY 5 · RIGOR 8 · the longest label in its widest state keeps the same trailing space as the leading padding.
