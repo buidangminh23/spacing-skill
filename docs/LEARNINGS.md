@@ -20,6 +20,14 @@ The owner has standing opt-in to capture every new, verified spacing or alignmen
 method from their projects in this repository. See §15 for the maintainer and
 recipient boundaries.
 
+### 2026-12-31 — School web app — a week table and a contact row that must fit a 304 px screen
+
+- Space Read: dashboard with dense tables · balanced (packed on phones) · STEP 8 (4 inside the table) · DENSITY 6 · RIGOR 8 · one shared page edge; seven table columns visible at once on a phone.
+- Did: (1) every page shares one measure: content runs 272–1319 at 1366 px and 16–359 at 390 px. (2) The timetable showed one weekday at a time on phones. It now shows all six days with no inner scroll: 12 px text with a 40 px first column at 390 px, 11 px text, a 34 px first column and no inline cell padding at 320 px, where a day column is 42 px and the longest unbreakable word still fits. Start and end times stack under the period number instead of taking a column. (3) A subject picker with chips in one scrolling row hid its last chips. Wrapping showed all of them, but the bar grew to 364 px and covered the table, so it opens only after a cell is tapped. (4) A contact row held a phone number, a round call button and a labelled button; at 320 px the label wrapped and the button passed the card edge. The number moved into the text block as its third line, leaving two 44 px round buttons that share one trailing column on every row.
+- Taught: in a table of narrow columns, the limit is the longest unbreakable word at the rendered font, so measure words against the cell's content width, not only `scrollWidth`. A row's fixed controls set its minimum width: move values that are read, not pressed, into the wrapping text block, and give the controls equal sizes so they form columns.
+- Verdict: covered (§4.C, §8.B, §9.D); the per-word measurement is a refinement.
+- Action: logged here as measurement evidence; not yet folded into the skill.
+
 ### 2026-12-22 — Receipt Tools web — a widened document left its action row on the old measure
 
 - Space Read: document form · balanced · STEP 8 (inherited) · DENSITY 5 · RIGOR 8 · the action row shares both edges with the document it acts on.
